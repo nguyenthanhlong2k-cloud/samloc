@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102b21"><title>Sâm Lốc — Bàn chơi miền Bắc</title>
+  <link rel="stylesheet" href="style.css?v=20261217-five-seats-throw">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">♠</span><span>SÂM LỐC<small>BÀN CHƠI MIỀN BẮC</small></span></a>
+      <div class="top-status"><span class="live-dot"></span><span id="connection">Sẵn sàng vào bàn</span></div>
+      <button class="results-trigger" id="resultsBtn" aria-expanded="false">▤ <span>Bảng kết quả</span></button>
+      <button class="help-button" id="rulesBtn" aria-label="Luật chơi">? <span>Luật chơi</span></button>
+    </header>
+    <main>
+      <section id="home" class="home-view">
+        <div class="hero-copy"><div class="eyebrow"><span></span> BÀN BẠN BÈ TRỰC TUYẾN</div><h1>Một ván Sâm,<br><em>vui cả xóm.</em></h1><p>Tạo bàn riêng, rủ bạn bè bằng mã phòng và cùng chơi Sâm Lốc theo kiểu miền Bắc.</p>
+          <div class="hero-badges"><span>♙ 4–5 người một bàn</span><span>⌁ Vào bàn bằng mã</span><span>♧ Miễn phí</span></div>
+        </div>
+        <div class="entry-card"><div class="card-heading"><div><span class="eyebrow">BẮT ĐẦU</span><h2>Vào bàn chơi</h2></div><div class="chip-icon">♣</div></div>
+          <label for="playerName">Tên hiển thị</label><input id="playerName" maxlength="20" placeholder="Ví dụ: Minh Anh" autocomplete="nickname">
+          <label for="roomCode">Mã phòng <span class="optional">(nếu bạn đã có)</span></label><div class="code-input"><span>⌕</span><input id="roomCode" maxlength="6" placeholder="NHẬP MÃ 6 KÝ TỰ" autocomplete="off"></div>
+          <button class="button primary full" id="joinBtn">Vào phòng <span>→</span></button>
+          <div class="divider"><span>hoặc tạo bàn mới</span></div>
+          <div class="create-row"><label class="select-wrap"><span class="sr-only">Số người chơi</span><select id="seatCount"><option value="4">Bàn 4 người</option><option value="5">Bàn 5 người</option></select><span>⌄</span></label><button class="button secondary" id="createBtn">＋ Tạo phòng</button></div>
+          <p class="fine-print">Chơi vui, chơi có trách nhiệm. Không đổi thưởng.</p>
+        </div>
+        <div class="table-decoration"><div class="ring"></div><span class="suit suit-one">♠</span><span class="suit suit-two">♥</span><span class="suit suit-three">♣</span><span class="suit suit-four">♦</span><div class="table-caption">SAM LOC · NORTHERN STYLE</div></div>
+      </section>
+
+      <section id="room" class="room-view hidden">
+        <div class="room-toolbar"><div class="back-button room-phase-label" id="roomPhaseLabel">♠ Bàn đang chờ</div><div class="room-code"><small>MÃ PHÒNG</small><strong id="roomCodeDisplay">——</strong><button id="copyBtn" title="Sao chép mã">▢</button></div><div class="room-meta"><span class="live-dot"></span><span id="playerCount">0/4 người</span></div></div>
+        <div class="table-felt" id="tableFelt">
+          <div class="felt-seam"></div><div class="table-title"><span>✦</span> BÀN SÂM LỐC <span>✦</span></div>
+          <div class="opponents" id="opponents"></div>
+          <div class="center-play"><div class="turn-message" id="turnMessage">Đang mở bàn...</div><div class="played-cards" id="playedCards"></div><div class="table-hint" id="tableHint">Chia vui, đánh khéo, về nhất!</div></div>
+          <div class="table-actions" id="tableActions"><button class="button sort-button hidden" id="sortBtn">↕ Xếp bài</button><button class="button ghost hidden" id="passBtn">Bỏ qua lượt</button><button class="button ghost hidden" id="cancelSamBtn">Hủy báo Sâm</button><button class="button secondary hidden" id="samBtn">Báo Sâm</button><button class="button secondary hidden" id="startBtn">Chia bài</button><button class="button primary hidden" id="playBtn" disabled>Đánh bài <span>↗</span></button><button class="button ghost hidden" id="leaveBtn">Rời bàn</button></div>
+          <div class="my-seat"><div class="me-avatar" id="myAvatar">♟</div><div class="me-label"><strong id="myName">Bạn</strong><span id="myTurn">Đang chờ</span><span id="myScore" class="player-score">0 điểm</span><span class="hand-count" id="handCount">0 lá</span></div></div>
+          <div class="hand-area"><div class="hand-label"><span id="handInstruction">Chọn lá bài muốn đánh</span></div><div id="hand" class="hand"></div></div>
+        </div>
+        <div class="game-footer"><div class="room-note" id="roomNote">Mời bạn bè vào bàn bằng mã phòng.</div></div>
+        <div class="lobby-tip" id="lobbyTip">Gửi mã phòng cho bạn bè để cùng vào bàn. Chủ phòng nhấn “Chia bài” khi mọi người đã sẵn sàng.</div>
+      </section>
+    </main>
+    <div class="results-backdrop hidden" id="resultsBackdrop"></div>
+    <aside class="results-panel hidden" id="resultsPanel" aria-label="Bảng kết quả">
+      <div class="results-header"><div><span class="eyebrow">KẾT QUẢ PHÒNG</span><h2>Bảng kết quả</h2></div><div class="results-panel-actions"><button class="button primary" id="downloadResults">Tải Excel</button><button class="close-results" id="closeResults">Tắt bảng <span>×</span></button></div></div>
+      <p class="results-caption">Bảng luôn cập nhật các ván trong phòng. THẮNG ghi người thắng, THUA ghi đối thủ; cột 1, 2, 3… ghi số lá còn lại. TỔNG LÁ (W) cộng các số lá; Y là chênh lệch với tổng đối đầu ngược lại, Z để trống, AA cộng Y:Z theo nhóm người thắng.</p>
+      <div id="scoreSummary" class="score-summary"></div>
+      <div class="results-content" id="resultsContent"></div>
+      <button class="button secondary new-room-button" id="newRoomBtn">＋ Tạo phòng mới</button>
+    </aside>
+    <footer class="site-footer"><span>♠ SÂM LỐC</span><span>Chơi cùng bạn bè, giữ trọn cuộc vui.</span><span class="version">BẢN THỬ NGHIỆM</span></footer>
+  </div>
+  <div class="toast" id="toast"></div>
+  <dialog id="rulesDialog"><div class="dialog-head"><div><span class="eyebrow">LUẬT BÀN CHƠI NÀY</span><h2>Sâm Lốc miền Bắc</h2></div><button id="closeRules" class="close">×</button></div><ul><li>Mỗi người nhận 10 lá. Thứ tự từ nhỏ đến lớn: 3, 4, 5, …, Q, K, A, 2. Lá 2 cao nhất như bình thường. Chỉ khi còn đúng một lá và đó là 2 thì không chặn được bài đang có; đôi 2 vẫn giữ sức mạnh bình thường. Chất không phân thắng thua.</li><li>Ván đầu chủ phòng đánh trước; các ván sau người thắng ván trước đánh đầu.</li><li>Bộ hợp lệ: lá lẻ, đôi, sám cô, tứ quý và sảnh liên tiếp từ 3 lá. Lá 2 không nằm trong sảnh.</li><li>Chặn bằng bộ cùng loại, cùng số lá và lớn hơn. Tứ quý chặt được một lá 2. Không phạt thối 2.</li><li>Sau khi chia bài có 20 giây để báo Sâm hoặc hủy. Cả bàn hủy thì bắt đầu ngay; hết giờ thì tự bắt đầu. Người báo Sâm được đánh đầu. Nếu bị người khác chặn, báo Sâm thất bại; nếu hết bài trước, báo Sâm thành công.</li><li>Mỗi lượt có 20 giây. Hết giờ khi đang giữ lượt thì tự đánh lá nhỏ nhất; nếu đang chờ chặn thì tự bỏ lượt.</li><li>Còn 1 lá, hệ thống tự báo 1. Người ngồi trước người báo theo thứ tự lượt phải chặn nếu có thể; đánh lẻ thì bắt buộc dùng lá lớn nhất. Đôi, sảnh hoặc bộ khác vẫn phải chặn đúng loại bài đang nằm.</li><li>Tới trắng chỉ với sảnh 10 lá, 5 đôi, 10 lá cùng màu đỏ hoặc đen, hoặc 4 lá 2. Tới trắng thắng ngay, tính như báo Sâm.</li><li>Người không đánh được lá nào trong ván bị cháy: được tính 15 lá tổng cộng cho người thắng, thay cho số lá còn trên tay.</li></ul><p class="rule-note">Không đổi thưởng. Bấm “Xếp bài” để xếp bài tăng dần theo số.</p></dialog>
+  <script src="app.js?v=20261217-five-seats-throw"></script>
+</body>
+</html>
